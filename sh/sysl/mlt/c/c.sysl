@@ -63,15 +63,15 @@ struct EventData
 
 // ## Factory and repository
 
-extern "mlt_factory_init" factory_init(directory: *u8) -> *Repository
+extern "mlt_factory_init" factory_init(directory: *const u8) -> *Repository
 extern "mlt_factory_repository" factory_repository() -> *Repository
-extern "mlt_factory_directory" factory_directory() -> *u8
-extern "mlt_factory_producer" factory_producer(p: *Profile, service: *u8, resource: *u8) -> *Producer
-extern "mlt_factory_filter" factory_filter(p: *Profile, service: *u8, input: *u8) -> *Filter
-extern "mlt_factory_transition" factory_transition(p: *Profile, service: *u8,
-                                                   input: *u8) -> *Transition
-extern "mlt_factory_consumer" factory_consumer(p: *Profile, service: *u8, input: *u8) -> *Consumer
-extern "mlt_environment" environment(name: *u8) -> *u8
+extern "mlt_factory_directory" factory_directory() -> *const u8
+extern "mlt_factory_producer" factory_producer(p: *Profile, service: *const u8, resource: *const u8) -> *Producer
+extern "mlt_factory_filter" factory_filter(p: *Profile, service: *const u8, input: *const u8) -> *Filter
+extern "mlt_factory_transition" factory_transition(p: *Profile, service: *const u8,
+                                                   input: *const u8) -> *Transition
+extern "mlt_factory_consumer" factory_consumer(p: *Profile, service: *const u8, input: *const u8) -> *Consumer
+extern "mlt_environment" environment(name: *const u8) -> *u8
 extern "mlt_repository_producers" repository_producers(r: *Repository) -> *Properties
 extern "mlt_repository_filters" repository_filters(r: *Repository) -> *Properties
 extern "mlt_repository_transitions" repository_transitions(r: *Repository) -> *Properties
@@ -80,9 +80,9 @@ extern "mlt_version_get_string" version_string() -> *u8
 
 // ## Profile
 
-extern "mlt_profile_init" profile_init(name: *u8) -> *Profile
-extern "mlt_profile_load_file" profile_load_file(file: *u8) -> *Profile
-extern "mlt_profile_load_string" profile_load_string(s: *u8) -> *Profile
+extern "mlt_profile_init" profile_init(name: *const u8) -> *Profile
+extern "mlt_profile_load_file" profile_load_file(file: *const u8) -> *Profile
+extern "mlt_profile_load_string" profile_load_string(s: *const u8) -> *Profile
 extern "mlt_profile_fps" profile_fps(p: *Profile) -> f64
 extern "mlt_profile_sar" profile_sar(p: *Profile) -> f64
 extern "mlt_profile_dar" profile_dar(p: *Profile) -> f64
@@ -96,42 +96,42 @@ extern "mlt_properties_inc_ref" properties_inc_ref(p: *Properties) -> i32
 extern "mlt_properties_dec_ref" properties_dec_ref(p: *Properties) -> i32
 extern "mlt_properties_ref_count" properties_ref_count(p: *Properties) -> i32
 extern "mlt_properties_close" properties_close(p: *Properties)
-extern "mlt_properties_set" properties_set(p: *Properties, name: *u8, value: *u8) -> i32
-extern "mlt_properties_get" properties_get(p: *Properties, name: *u8) -> *u8
-extern "mlt_properties_exists" properties_exists(p: *Properties, name: *u8) -> i32
-extern "mlt_properties_clear" properties_clear(p: *Properties, name: *u8)
+extern "mlt_properties_set" properties_set(p: *Properties, name: *const u8, value: *const u8) -> i32
+extern "mlt_properties_get" properties_get(p: *Properties, name: *const u8) -> *u8
+extern "mlt_properties_exists" properties_exists(p: *Properties, name: *const u8) -> i32
+extern "mlt_properties_clear" properties_clear(p: *Properties, name: *const u8)
 extern "mlt_properties_count" properties_count(p: *Properties) -> i32
 extern "mlt_properties_get_name" properties_get_name(p: *Properties, index: i32) -> *u8
 extern "mlt_properties_get_value" properties_get_value(p: *Properties, index: i32) -> *u8
-extern "mlt_properties_get_int" properties_get_int(p: *Properties, name: *u8) -> i32
-extern "mlt_properties_set_int" properties_set_int(p: *Properties, name: *u8, v: i32) -> i32
-extern "mlt_properties_get_int64" properties_get_int64(p: *Properties, name: *u8) -> i64
-extern "mlt_properties_set_int64" properties_set_int64(p: *Properties, name: *u8, v: i64) -> i32
-extern "mlt_properties_get_double" properties_get_double(p: *Properties, name: *u8) -> f64
-extern "mlt_properties_set_double" properties_set_double(p: *Properties, name: *u8, v: f64) -> i32
-extern "mlt_properties_get_position" properties_get_position(p: *Properties, name: *u8) -> i32
-extern "mlt_properties_set_position" properties_set_position(p: *Properties, name: *u8,
+extern "mlt_properties_get_int" properties_get_int(p: *Properties, name: *const u8) -> i32
+extern "mlt_properties_set_int" properties_set_int(p: *Properties, name: *const u8, v: i32) -> i32
+extern "mlt_properties_get_int64" properties_get_int64(p: *Properties, name: *const u8) -> i64
+extern "mlt_properties_set_int64" properties_set_int64(p: *Properties, name: *const u8, v: i64) -> i32
+extern "mlt_properties_get_double" properties_get_double(p: *Properties, name: *const u8) -> f64
+extern "mlt_properties_set_double" properties_set_double(p: *Properties, name: *const u8, v: f64) -> i32
+extern "mlt_properties_get_position" properties_get_position(p: *Properties, name: *const u8) -> i32
+extern "mlt_properties_set_position" properties_set_position(p: *Properties, name: *const u8,
                                                              v: i32) -> i32
-extern "mlt_properties_get_time" properties_get_time(p: *Properties, name: *u8, format: i32) -> *u8
+extern "mlt_properties_get_time" properties_get_time(p: *Properties, name: *const u8, format: i32) -> *u8
 extern "mlt_properties_frames_to_time" properties_frames_to_time(p: *Properties, frames: i32,
                                                                  format: i32) -> *u8
 extern "mlt_properties_time_to_frames" properties_time_to_frames(p: *Properties,
-                                                                 time: *u8) -> i32
-extern "mlt_properties_get_color" properties_get_color(p: *Properties, name: *u8) -> Color
-extern "mlt_properties_set_color" properties_set_color(p: *Properties, name: *u8, v: Color) -> i32
+                                                                 time: *const u8) -> i32
+extern "mlt_properties_get_color" properties_get_color(p: *Properties, name: *const u8) -> Color
+extern "mlt_properties_set_color" properties_set_color(p: *Properties, name: *const u8, v: Color) -> i32
 extern "mlt_properties_lock" properties_lock(p: *Properties)
 extern "mlt_properties_unlock" properties_unlock(p: *Properties)
 
 // ## Events
 
-extern "mlt_events_listen" events_listen(p: *Properties, listener_data: *u8, id: *u8,
+extern "mlt_events_listen" events_listen(p: *Properties, listener_data: *u8, id: *const u8,
                                          listener: *extern(*Properties, *u8, EventData) -> unit) -> *Event
 extern "mlt_events_disconnect" events_disconnect(p: *Properties, listener_data: *u8)
-extern "mlt_events_setup_wait_for" events_setup_wait_for(p: *Properties, id: *u8) -> *Event
+extern "mlt_events_setup_wait_for" events_setup_wait_for(p: *Properties, id: *const u8) -> *Event
 extern "mlt_events_wait_for" events_wait_for(p: *Properties, e: *Event)
 extern "mlt_events_close_wait_for" events_close_wait_for(p: *Properties, e: *Event)
 extern "mlt_event_data_to_int" event_data_to_int(d: EventData) -> i32
-extern "mlt_event_data_to_string" event_data_to_string(d: EventData) -> *u8
+extern "mlt_event_data_to_string" event_data_to_string(d: EventData) -> *const u8
 extern "mlt_event_data_to_frame" event_data_to_frame(d: EventData) -> *Frame
 
 // ## Service
@@ -245,10 +245,10 @@ extern "mlt_audio_format_size" audio_format_size(format: i32, samples: i32, chan
 extern "free" free(p: *u8)
 
 // `strdup`, for a profile's description, which `mlt_profile_close` frees.
-extern "strdup" strdup(s: *u8) -> *u8
+extern "strdup" strdup(s: *const u8) -> *u8
 
 // `setenv`, for `MLT_REPOSITORY_DENY`, which MLT reads from the environment when the repository loads.
-extern "setenv" setenv(name: *u8, value: *u8, overwrite: i32) -> i32
+extern "setenv" setenv(name: *const u8, value: *const u8, overwrite: i32) -> i32
 
 c const
     PROFILE_SIZE: usize = "sizeof(struct mlt_profile_s)"

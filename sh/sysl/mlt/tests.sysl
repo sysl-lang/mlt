@@ -8,6 +8,7 @@ module sh.sysl.mlt
 // document against the document written out by hand.
 
 import sh.sysl.mlt.c
+import sysl.text.from_cstring
 import sysl.fs.{make_temp_dir, read_text, remove_dir_all}
 import sysl.posix.threads.{current, yield_now}
 import sysl.process.capture
@@ -44,6 +45,13 @@ repository_loads()
 
     assert(dir.ends_with("/lib/mlt"))
     assert(version().starts_with("7."))
+
+// The header returns `const char *` from `mlt_factory_directory`, so the raw call is a `*const u8`.
+@test("the factory directory is a const C string")
+factory_directory_is_const()
+    init().expect("the repository")
+    val raw: *const u8 = c.factory_directory()
+    assert(from_cstring(raw).unwrap().ends_with("/lib/mlt"))
 
 @test("no test process can reach the sdl2, qt6, rtaudio or decklink services")
 denied_modules_are_absent()

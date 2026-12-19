@@ -30,7 +30,7 @@ end TimeFormat
 type Color = c.Color
 
 /** A C string read into a `string`, or `None` where MLT answered null. */
-private[mlt] text_of(p: *u8) -> Option[string] =
+private[mlt] text_of(p: *const u8) -> Option[string] =
     if p == null then None else from_cstring(p).ok()
 
 /** What an event was fired with. MLT carries an integer, a string, a frame or an object in one word,
